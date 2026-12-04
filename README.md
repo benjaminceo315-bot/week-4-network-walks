@@ -1,209 +1,159 @@
-# 🛡️ Mediroza General Hospital — Black-Box Penetration Test Case Study
+# Mediroza General Hospital — Security Assessment
 
-![Cybersecurity assessment banner](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80)
+**Educational lab project | NetworkWalks, Week 4**
 
-**Educational Cybersecurity Project | NetworkWalks Week 4**
+> **Authorization and disclosure notice:** This case study describes work represented as having been completed in a designated, authorized training environment. It is for educational use only. Do not test any system without explicit written authorization. The target hostname, credentials, document passwords, backup paths, and sensitive record contents are intentionally omitted from this public report. Confirm authorization and redact any real personal, medical, employee, or financial information before publishing evidence.
 
-This repository documents a black-box penetration-testing engagement conducted in an authorized training environment as part of the NetworkWalks Cybersecurity Program.
+## Executive summary
 
-## 📋 Project Overview
+This black-box assessment evaluated the security posture of the Mediroza General Hospital training application. The reported findings include weaknesses in authentication responses and input handling, insufficient protection of patient reports, information disclosed through document metadata, and exposed legacy backup material.
+
+The assessment narrative describes how these issues could be chained to reach confidential information. The most serious reported risks are the authentication bypass and exposure of backup data. Address critical issues first, then verify fixes with a controlled retest.
+
+**Overall risk: Critical**
+
+## Project information
 
 | Item | Details |
 |---|---|
-| Client | Mediroza General Hospital |
+| Project | Mediroza General Hospital security assessment |
 | Assessment type | Black-box penetration test |
+| Environment | Authorized NetworkWalks educational lab |
 | Duration | 5 days |
-| Objective | Assess the security posture of the target web application |
-| Methodology | Reconnaissance → Exploitation → Analysis → Reporting |
+| Tester | Your Name |
+| Assessment date | Insert date |
 
-## 🎯 Executive Summary
+## Scope and objectives
 
-A security assessment was conducted on Mediroza General Hospital's web infrastructure to identify vulnerabilities that could allow unauthorized access to sensitive information.
+The assessment was limited to the designated lab target. Objectives were to identify exposed attack surfaces, assess access controls and document handling, investigate potential data exposure, and produce a remediation-focused report.
 
-The assessment identified several critical security weaknesses that, in combination, could enable an attacker to access restricted resources and confidential organizational data.
+Denial-of-service testing, social engineering, and testing outside the authorized target were out of scope. The target address is withheld from this public copy.
 
-### Key Findings
+## Methodology and tools
 
-- Username enumeration
-- SQL injection authentication bypass
-- Weak PDF password protection
-- Information leakage through metadata
-- Exposed backup files
-- Sensitive data exposure
+The assessment phases were reconnaissance, enumeration, vulnerability identification, authorized validation, impact analysis, and reporting.
 
-**Overall risk rating: CRITICAL**
+Tools listed for the lab included browser developer tools, `curl`, `wget`, `qpdf`, `exiftool`, a hash calculator, a password-auditing tool, and ChatGPT for data analysis. Tool use was limited to the authorized training environment.
 
-## 🔍 Methodology
+## Findings
 
-The assessment followed the standard penetration-testing lifecycle:
+### 1. Username enumeration — Medium
 
-1. Reconnaissance
-2. Enumeration
-3. Vulnerability discovery
-4. Exploitation
-5. Impact analysis
-6. Reporting
+**Observation:** The login flow returned distinguishable responses for an unknown account and an existing account with an incorrect password.
 
-## 📌 Findings
+**Impact:** This behavior can disclose valid account names and assist subsequent credential attacks.
 
-### 1. Username Enumeration
+**Recommendation:** Return a consistent, generic authentication error regardless of whether the username or password was incorrect. Apply rate limits and monitor repeated failed attempts.
 
-**Description:** The login portal returned different responses depending on whether a username existed.
+### 2. SQL injection and authentication bypass — Critical
 
-**Evidence:** The application distinguished between “Username not found” and “Incorrect password.”
+**Observation:** Testing reportedly triggered a database error through login input and demonstrated an authentication bypass, indicating unsafe query construction.
 
-**Impact:** An attacker could identify valid accounts before attempting further attacks.
+**Impact:** An attacker may bypass authentication or access and alter data beyond the intended authorization boundary.
 
-**Severity:** 🟠 Medium
+**Recommendation:** Replace dynamically constructed queries with parameterized statements; validate input server-side; use a least-privileged database account; and suppress detailed database errors from user-facing responses. Review logs and retest the login flow after remediation.
 
-**Recommendation:** Use a generic authentication error message, such as “Invalid username or password.”
+### 3. Unauthorized access to patient reports — High
 
-### 2. SQL Injection
+**Observation:** Patient PDF reports were accessible through the portal after access controls were bypassed.
 
-**Description:** Improper input handling allowed database queries to be manipulated.
+**Impact:** Unauthorized disclosure of sensitive medical information can cause serious privacy, regulatory, and reputational harm.
 
-**Evidence:** The application returned a MySQL syntax error when malformed input was supplied.
+**Recommendation:** Enforce server-side authorization on every document request, store sensitive files outside the public web root, and audit access. Encryption or a document password is not a substitute for authorization.
 
-**Impact:** Authentication controls could be bypassed, allowing unauthorized access.
+### 4. Weak PDF password protection — High
 
-**Severity:** 🔴 Critical
+**Observation:** The reports reportedly used weak, guessable passwords.
 
-**Recommendations:**
+**Impact:** Anyone obtaining the files may be able to access their contents using common password guesses.
 
-- Use prepared statements and parameterized queries.
-- Validate input using appropriate server-side rules.
-- Disable detailed database error reporting in production.
+**Recommendation:** Prefer access-controlled delivery over shared PDF passwords. Where encryption is required, use strong, unique secrets distributed through a separate secure channel, and define a rotation process.
 
-### 3. Insecure Access to Confidential Documents
+### 5. PDF decryption and sensitive content exposure — High
 
-**Description:** Protected PDF reports became accessible after successful authentication bypass.
+**Observation:** After the reported password weakness was validated in the lab, the protected reports could be opened for analysis.
 
-**Impact:** Sensitive documents relied solely on weak password protection.
+**Impact:** Document protection did not adequately prevent access to confidential content.
 
-**Severity:** 🔴 High
+**Recommendation:** Treat this as a document access-control failure: restrict retrieval at the application layer, use strong encryption where appropriate, and ensure the underlying source documents are protected.
 
-**Recommendations:**
+### 6. Sensitive metadata disclosure — Medium
 
-- Implement proper authorization controls and document-level access checks.
-- Store sensitive files outside web-accessible directories.
+**Observation:** PDF metadata reportedly exposed an author identifier and an internal migration note.
 
-### 4. Weak Password Protection
+**Impact:** Document metadata can reveal staff identifiers, internal processes, or infrastructure details that assist reconnaissance.
 
-**Description:** Multiple PDF files used weak and predictable passwords.
+**Recommendation:** Establish a document sanitization and review process before publication. Remove unnecessary metadata and verify the sanitized copy before release.
 
-**Impact:** Passwords were vulnerable to dictionary-based attacks.
+### 7. Publicly accessible legacy backup directory — Critical
 
-**Severity:** 🔴 High
+**Observation:** A publicly browsable legacy location reportedly exposed a database backup.
 
-**Recommendations:**
+**Impact:** Public access to backups can expose large volumes of information and may bypass application-level controls.
 
-- Enforce strong password policies.
-- Use randomly generated document passwords.
-- Implement document-access auditing.
+**Recommendation:** Remove backups from public web locations, disable directory browsing, restrict backup storage to authorized systems and users, and review web-server and access logs for prior exposure.
 
-### 5. Metadata Information Disclosure
+### 8. Sensitive information in database backup — Critical
 
-**Description:** Sensitive operational information was discovered in document metadata.
+**Observation:** The reported backup contained employee, salary, and shareholder records.
 
-**Example:** `Author: j.malik`; `Comments: Internal migration notes`.
+**Impact:** Exposure can create significant privacy, financial, legal, and business risks.
 
-**Impact:** Metadata provided intelligence that assisted further reconnaissance.
+**Recommendation:** Treat exposed backups as a potential data incident: restrict access immediately, preserve relevant logs, assess exposure with the appropriate response team, rotate any affected secrets, encrypt backups at rest, and apply retention and access-control policies.
 
-**Severity:** 🟠 Medium
+## Risk summary
 
-**Recommendation:** Remove sensitive metadata before publishing documents. For example, use a metadata-removal workflow such as `exiftool -all= file.pdf` on an authorized copy, then verify the resulting file before publication.
+| # | Finding | Severity |
+|---:|---|---|
+| 1 | Username enumeration | Medium |
+| 2 | SQL injection and authentication bypass | Critical |
+| 3 | Unauthorized access to patient reports | High |
+| 4 | Weak PDF password protection | High |
+| 5 | PDF decryption and sensitive content exposure | High |
+| 6 | Sensitive metadata disclosure | Medium |
+| 7 | Publicly accessible legacy backup directory | Critical |
+| 8 | Sensitive information in database backup | Critical |
 
-### 6. Exposed Backup Directory
+## High-level attack-chain summary
 
-**Description:** Legacy content and backup resources were publicly accessible.
+The lab narrative describes discovery of hidden application areas, identification of authentication weaknesses, access to protected reports, analysis of document metadata, and discovery of exposed backup material. This summary intentionally omits request details, payloads, sensitive paths, passwords, and data samples.
 
-**Impact:** Directory listing exposed sensitive files that should not have been publicly available.
+## Remediation priorities
 
-**Severity:** 🔴 Critical
-
-**Recommendations:**
-
-- Disable directory browsing.
-- Remove obsolete content.
-- Store backups outside public web directories and restrict access.
-
-### 7. Sensitive Data Exposure
-
-**Description:** Legacy backup data contained sensitive organizational information.
-
-**Impact:** Internal business records could be disclosed without authorization.
-
-**Severity:** 🔴 Critical
-
-**Recommendations:**
-
-- Encrypt backups.
-- Implement and regularly review access controls.
-- Conduct regular asset reviews.
-- Secure archived data.
-
-## 📊 Vulnerability Summary
-
-| Vulnerability | Risk |
-|---|---|
-| Username enumeration | Medium |
-| SQL injection | Critical |
-| Weak PDF passwords | High |
-| Metadata disclosure | Medium |
-| Backup exposure | Critical |
-| Sensitive data exposure | Critical |
-
-## 📈 Risk Matrix
-
-| Severity | Description |
-|---|---|
-| Critical | Immediate compromise of sensitive assets |
-| High | Significant impact on confidentiality and integrity |
-| Medium | Limited impact requiring additional attack steps |
-| Low | Minor security weakness |
-
-## 🛠 Tools Used
-
-- Burp Suite
-- Browser DevTools
-- cURL
-- exiftool
-- qpdf
-- ChatGPT (data analysis and reporting)
-
-## ✅ Lessons Learned
-
-- Reconnaissance often reveals overlooked attack surfaces.
-- Small vulnerabilities can be chained into major compromises.
-- Metadata should be treated as sensitive information.
-- Backup management is a critical security responsibility.
-- Secure coding practices significantly reduce attack opportunities.
-
-## 🛡 Recommendations
-
-### Immediate Actions
-
-- Fix SQL injection vulnerabilities.
-- Remove exposed backup resources.
-- Disable directory listing.
-
-### Short-Term Actions
-
-- Implement secure authentication controls.
-- Remove sensitive metadata from published documents.
-- Enforce strong password policies.
-
-### Long-Term Actions
-
-- Conduct regular penetration tests.
-- Implement secure SDLC practices.
-- Perform periodic security reviews.
-
-## ⚠️ Disclaimer
-
-This project was conducted within an authorized educational environment as part of the NetworkWalks cybersecurity training program. The content is shared for educational and portfolio purposes only. Testing must never be carried out against systems without explicit written authorization from the owner.
-
-**Author:** benjamin obi chemego
-**Role:** Cybersecurity Analyst / Penetration Testing Student  
+1. **Immediate:** Remove public backup exposure, disable directory listings, and investigate whether any data was accessed.
+2. **Immediate:** Fix the authentication injection flaw using parameterized queries and validate the fix in a controlled retest.
+3. **High priority:** Enforce authorization on each report request and review access logs.
+4. **High priority:** Replace weak document-password practices with application-level access controls and appropriate encryption.
+5. **Follow-up:** Standardize authentication errors, sanitize document metadata, and establish backup and document-handling policies.
+6. **Ongoing:** Conduct periodic security reviews and verify remediation through authorized testing.
+
+## Evidence and screenshots
+
+This repository includes screenshot files from the lab. Before linking or publishing them, review each image and permanently redact real names, patient details, credentials, passwords, tokens, hostnames, and any other sensitive values. Do not publish unredacted medical or financial records.
+
+Suggested evidence captions:
+
+1. Unknown-account login response
+2. Existing-account login response
+3. Generic database error evidence (redacted)
+4. Authorized lab portal access (redacted)
+5. Report listing (redacted)
+6. Password-audit result (omit recovered secrets)
+7. Document access confirmation (omit contents)
+8. Sanitized metadata evidence
+9. Backup exposure evidence (omit public path)
+10. Backup contents summary (omit record-level data)
+11. Staff-data evidence (fully redacted or synthetic)
+12. Shareholder-data evidence (fully redacted or synthetic)
+13. High-level attack-chain diagram
+14. Final findings summary
+
+## Conclusion
+
+The reported issues demonstrate how authentication, document-protection, metadata, and backup-management weaknesses can compound. Remediating the critical authentication and backup findings should be the first priority, followed by authorization checks for sensitive reports and a review of possible exposure. A controlled retest should confirm that fixes are effective.
+
+---
+
+**Author:** Your Name  
 **Program:** NetworkWalks Cybersecurity Training  
-**Year:** 2026
+**Date:** Insert date
