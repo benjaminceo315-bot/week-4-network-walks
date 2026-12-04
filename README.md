@@ -1,133 +1,225 @@
-# NetworkWalks Week 4 — Mediroza General Hospital Security Assessment
+# 🛡️ Mediroza General Hospital — Black-Box Penetration Test Case Study
 
-![Cybersecurity assessment](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80)
+![Cybersecurity assessment banner](https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1400&q=80)
 
-**Educational cybersecurity project | NetworkWalks Cybersecurity Program | 2026**
+**Educational Cybersecurity Project | NetworkWalks Week 4**
 
-This repository documents a black-box penetration-testing case study for an authorized training environment. The findings below are presented as educational assessment results and have not been independently verified here. Target addresses and operational details are intentionally omitted.
+This repository documents a black-box penetration-testing engagement conducted in an authorized training environment as part of the NetworkWalks Cybersecurity Program.
 
-## Project overview
+## 📋 Project Overview
 
 | Item | Details |
-| --- | --- |
-| Client | Mediroza General Hospital (training environment) |
+|---|---|
+| Client | Mediroza General Hospital |
 | Assessment type | Black-box penetration test |
 | Duration | 5 days |
-| Objective | Assess the security posture of the training web application |
-| Methodology | Reconnaissance → Enumeration → Vulnerability discovery → Impact analysis → Reporting |
+| Objective | Assess the security posture of the target web application |
+| Methodology | Reconnaissance → Exploitation → Analysis → Reporting |
 
-## Executive summary
+## 🎯 Executive Summary
 
-The assessment identified weaknesses that, in combination, could expose protected resources and sensitive information. The reported findings include username enumeration, SQL injection, weak document password protection, metadata disclosure, exposed legacy backups, and sensitive data exposure.
+A security assessment was conducted on Mediroza General Hospital's web infrastructure to identify vulnerabilities that could allow unauthorized access to sensitive information.
 
-**Overall risk rating: Critical**
+The assessment identified several critical security weaknesses that, in combination, could enable an attacker to access restricted resources and confidential organizational data.
 
-This summary describes the training engagement; it does not assert that any live production system is vulnerable.
+### Key Findings
 
-## Methodology
+- Username enumeration
+- SQL injection authentication bypass
+- Weak PDF password protection
+- Information leakage through metadata
+- Exposed backup files
+- Sensitive data exposure
 
-The assessment followed a structured penetration-testing lifecycle:
+**Overall risk rating: CRITICAL**
+
+## 🔍 Methodology
+
+The assessment followed the standard penetration-testing lifecycle:
 
 1. Reconnaissance
 2. Enumeration
 3. Vulnerability discovery
-4. Exploitation within the authorized training environment
+4. Exploitation
 5. Impact analysis
-6. Reporting and remediation planning
+6. Reporting
 
-## Findings
+## 📌 Findings
 
-### 1. Username enumeration — Medium
+### 1. Username Enumeration
 
-**Description:** The login workflow reportedly returned different messages depending on whether an account existed.
+**Description:** The login portal returned different responses depending on whether a username existed.
 
-**Impact:** An attacker could use the difference to identify valid usernames before attempting other attacks.
+**Evidence:** The application distinguished between “Username not found” and “Incorrect password.”
 
-**Recommendation:** Return a consistent message, such as “Invalid username or password,” for failed authentication. Apply rate limits and monitor repeated failures.
+**Impact:** An attacker could identify valid accounts before attempting further attacks.
 
-### 2. SQL injection in authentication — Critical
+**Severity:** 🟠 Medium
 
-**Description:** Malformed input reportedly caused database errors, indicating that user input could affect database queries.
+**Recommendation:** Use a generic authentication error message, such as “Invalid username or password.”
 
-**Impact:** Authentication controls and protected resources could be at risk.
+### 2. SQL Injection
 
-**Recommendation:** Use parameterized queries or prepared statements, validate input, apply least-privilege database permissions, and avoid returning database error details to users.
+**Description:** Improper input handling allowed database queries to be manipulated.
 
-### 3. Inadequate access controls for confidential documents — High
+**Evidence:** The application returned a MySQL syntax error when malformed input was supplied.
 
-**Description:** The assessment reported that protected PDF reports became accessible after authentication controls were bypassed and that document protection relied heavily on PDF passwords.
+**Impact:** Authentication controls could be bypassed, allowing unauthorized access.
 
-**Impact:** Confidential reports could be disclosed to unauthorized users.
+**Severity:** 🔴 Critical
 
-**Recommendation:** Enforce server-side authorization checks for every document request. Store files outside publicly served directories and use document passwords only as a supplementary safeguard—not as a replacement for access control.
+**Recommendations:**
 
-### 4. Weak PDF passwords — High
+- Use prepared statements and parameterized queries.
+- Validate input using appropriate server-side rules.
+- Disable detailed database error reporting in production.
 
-**Description:** Some training documents reportedly used predictable passwords.
+### 3. Insecure Access to Confidential Documents
 
-**Impact:** Predictable passwords may allow unauthorized access to protected documents.
+**Description:** Protected PDF reports became accessible after successful authentication bypass.
 
-**Recommendation:** Prefer authenticated, access-controlled document delivery. Where document passwords are necessary, use unique, randomly generated credentials and distribute them securely.
+**Impact:** Sensitive documents relied solely on weak password protection.
 
-### 5. Metadata disclosure — Medium
+**Severity:** 🔴 High
 
-**Description:** PDF metadata reportedly contained an author name and an internal migration note.
+**Recommendations:**
 
-**Impact:** Document metadata can reveal operational or personal information that aids reconnaissance.
+- Implement proper authorization controls and document-level access checks.
+- Store sensitive files outside web-accessible directories.
 
-**Recommendation:** Review and remove unnecessary metadata before publishing documents, and include metadata checks in the release process.
+### 4. Weak Password Protection
 
-### 6. Exposed backups and sensitive data — Critical
+**Description:** Multiple PDF files used weak and predictable passwords.
 
-**Description:** Legacy backup resources were reportedly accessible through a publicly reachable directory.
+**Impact:** Passwords were vulnerable to dictionary-based attacks.
 
-**Impact:** Backups may contain sensitive organizational information and could lead to significant confidentiality impact.
+**Severity:** 🔴 High
 
-**Recommendation:** Remove backups from public web roots, store them in access-controlled locations, disable directory listing, encrypt backups, and regularly review externally reachable assets.
+**Recommendations:**
 
-## Vulnerability summary
+- Enforce strong password policies.
+- Use randomly generated document passwords.
+- Implement document-access auditing.
 
-| Finding | Risk |
-| --- | --- |
+### 5. Metadata Information Disclosure
+
+**Description:** Sensitive operational information was discovered in document metadata.
+
+**Example:** `Author: j.malik`; `Comments: Internal migration notes`.
+
+**Impact:** Metadata provided intelligence that assisted further reconnaissance.
+
+**Severity:** 🟠 Medium
+
+**Recommendation:** Remove sensitive metadata before publishing documents. For example, use a metadata-removal workflow such as `exiftool -all= file.pdf` on an authorized copy, then verify the resulting file before publication.
+
+### 6. Exposed Backup Directory
+
+**Description:** Legacy content and backup resources were publicly accessible.
+
+**Impact:** Directory listing exposed sensitive files that should not have been publicly available.
+
+**Severity:** 🔴 Critical
+
+**Recommendations:**
+
+- Disable directory browsing.
+- Remove obsolete content.
+- Store backups outside public web directories and restrict access.
+
+### 7. Sensitive Data Exposure
+
+**Description:** Legacy backup data contained sensitive organizational information.
+
+**Impact:** Internal business records could be disclosed without authorization.
+
+**Severity:** 🔴 Critical
+
+**Recommendations:**
+
+- Encrypt backups.
+- Implement and regularly review access controls.
+- Conduct regular asset reviews.
+- Secure archived data.
+
+## 📊 Vulnerability Summary
+
+| Vulnerability | Risk |
+|---|---|
 | Username enumeration | Medium |
-| SQL injection in authentication | Critical |
-| Inadequate access controls for confidential documents | High |
+| SQL injection | Critical |
 | Weak PDF passwords | High |
 | Metadata disclosure | Medium |
-| Exposed backups and sensitive data | Critical |
+| Backup exposure | Critical |
+| Sensitive data exposure | Critical |
 
-## Remediation roadmap
+## 📈 Risk Matrix
 
-### Immediate
-- Correct SQL injection vulnerabilities using parameterized queries.
-- Remove exposed backup resources and restrict access to archival data.
-- Disable directory listing and review public web directories.
+| Severity | Description |
+|---|---|
+| Critical | Immediate compromise of sensitive assets |
+| High | Significant impact on confidentiality and integrity |
+| Medium | Limited impact requiring additional attack steps |
+| Low | Minor security weakness |
 
-### Short term
-- Standardize authentication failure messages and add abuse monitoring.
-- Enforce server-side authorization checks for documents.
-- Review document metadata and strengthen document-handling practices.
+## 🛠 Tools Used
 
-### Long term
-- Incorporate secure development practices and security reviews into the development lifecycle.
-- Conduct periodic authorized security assessments.
-- Review backup, archival, and access-control practices regularly.
+- Burp Suite
+- Browser DevTools
+- cURL
+- exiftool
+- qpdf
+- ChatGPT (data analysis and reporting)
 
-## Key lessons
+## ✅ Lessons Learned
 
-- Reconnaissance can reveal overlooked attack surface.
-- Multiple modest weaknesses can combine into a serious risk.
-- Metadata and backups should be treated as potentially sensitive.
-- Input handling and server-side authorization are essential security controls.
+- Reconnaissance often reveals overlooked attack surfaces.
+- Small vulnerabilities can be chained into major compromises.
+- Metadata should be treated as sensitive information.
+- Backup management is a critical security responsibility.
+- Secure coding practices significantly reduce attack opportunities.
 
-## Tools noted in the training report
+## 🛡 Recommendations
 
-Burp Suite, browser developer tools, cURL, ExifTool, qpdf, and ChatGPT for analysis and reporting.
+### Immediate Actions
 
-## Disclaimer
+- Fix SQL injection vulnerabilities.
+- Remove exposed backup resources.
+- Disable directory listing.
 
-This case study is for educational and portfolio purposes and describes an authorized training environment. No testing should be conducted against systems without explicit written permission from their owner. The findings are supplied as part of the case-study material and are not an independent verification of any live system.
+### Short-Term Actions
+
+- Implement secure authentication controls.
+- Remove sensitive metadata from published documents.
+- Enforce strong password policies.
+
+### Long-Term Actions
+
+- Conduct regular penetration tests.
+- Implement secure SDLC practices.
+- Perform periodic security reviews.
+
+## 📂 Repository Structure
+
+```text
+mediroza-hospital-pentest/
+├── README.md
+├── screenshots/
+│   ├── overview.png
+│   ├── risk-matrix.png
+│   ├── findings-summary.png
+│   └── methodology.png
+├── report/
+│   └── Final_Pentest_Report.pdf
+└── assets/
+    └── banner.png
+```
+
+## ⚠️ Disclaimer
+
+This project was conducted within an authorized educational environment as part of the NetworkWalks cybersecurity training program. The content is shared for educational and portfolio purposes only. Testing must never be carried out against systems without explicit written authorization from the owner.
 
 **Author:** Your Name  
 **Role:** Cybersecurity Analyst / Penetration Testing Student  
-**Program:** NetworkWalks Cybersecurity Training
+**Program:** NetworkWalks Cybersecurity Training  
+**Year:** 2026
