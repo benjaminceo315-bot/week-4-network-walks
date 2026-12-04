@@ -199,27 +199,11 @@ The assessment followed the standard penetration-testing lifecycle:
 - Implement secure SDLC practices.
 - Perform periodic security reviews.
 
-## 📂 Repository Structure
-
-```text
-mediroza-hospital-pentest/
-├── README.md
-├── screenshots/
-│   ├── overview.png
-│   ├── risk-matrix.png
-│   ├── findings-summary.png
-│   └── methodology.png
-├── report/
-│   └── Final_Pentest_Report.pdf
-└── assets/
-    └── banner.png
-```
-
 ## ⚠️ Disclaimer
 
 This project was conducted within an authorized educational environment as part of the NetworkWalks cybersecurity training program. The content is shared for educational and portfolio purposes only. Testing must never be carried out against systems without explicit written authorization from the owner.
 
-**Author:** Your Name  
+**Author:** benjamin obi chemego
 **Role:** Cybersecurity Analyst / Penetration Testing Student  
 **Program:** NetworkWalks Cybersecurity Training  
 **Year:** 2026
