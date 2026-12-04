@@ -87,7 +87,7 @@ The application disclosed whether a username existed through different authentic
 
 #### Invalid Username Response
 
-screenshots/username-not-found.png
+screenshots/username-not-found.png ![image alt](
 
 ```text
 Username: bob
@@ -99,7 +99,8 @@ Username not found
 
 #### Valid Username Response
 
-screenshots/incorrect-password.png
+screenshots/incorrect-password.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/512e309b0bbfad0dea318c6ffdac2065c0711da3/Screenshot%202026-12-01%20095030.png)
+
 
 ```text
 Username: admin
@@ -125,7 +126,8 @@ The login functionality displayed SQL-related errors when unexpected input was s
 
 #### Database Error
 
-screenshots/sql-error.png
+screenshots/sql-error.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/512e309b0bbfad0dea318c6ffdac2065c0711da3/Screenshot%202026-12-01%20095030.png)
+
 
 ### Risk
 
@@ -143,7 +145,7 @@ Following successful authentication bypass within the lab environment, patient r
 
 #### Patient Portal
 
-screenshots/patient-portal.png
+screenshots/patient-portal.png![image alt](
 
 Retrieved Files:
 
@@ -169,7 +171,7 @@ The protected PDF files used weak passwords vulnerable to dictionary-based recov
 
 #### Password Recovery
 
-screenshots/password-cracking.png
+screenshots/password-cracking.png![image alt]( 
 
 | File | Password |
 |--------|--------|
@@ -189,7 +191,7 @@ screenshots/password-cracking.png
 
 #### Successful File Access
 
-screenshots/pdf-open.png
+screenshots/pdf-open.png![image alt](
 
 ### Risk
 
@@ -209,7 +211,7 @@ Metadata contained operational notes that revealed information about server file
 
 #### Metadata Analysis
 
-screenshots/exiftool-output.png
+screenshots/exiftool-output.png![image alt](
 
 ```text
 Author: j.malik
@@ -234,7 +236,7 @@ A backup directory was publicly accessible and allowed browsing of files.
 
 #### Directory Listing
 
-screenshots/directory-listing.png
+screenshots/directory-listing.png![image alt](
 
 ```text
 /old/
@@ -262,7 +264,7 @@ A database backup contained sensitive business and employee information.
 
 #### Backup File
 
-screenshots/database-backup.png
+screenshots/database-backup.png![image alt](
 
 ### Risk
 
