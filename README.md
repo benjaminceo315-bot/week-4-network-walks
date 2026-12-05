@@ -171,7 +171,14 @@ The protected PDF files used weak passwords vulnerable to dictionary-based recov
 
 #### Password Recovery
 
-screenshots/password-cracking.png![image alt]( 
+screenshots/password-cracking.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-01%20111303.png)
+
+ ![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-01%20111303.png
+)
+
+![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-01%20113322.png)![image alt]()
+
+![image alt]()
 
 | File | Password |
 |--------|--------|
@@ -191,8 +198,16 @@ screenshots/password-cracking.png![image alt](
 
 #### Successful File Access
 
-screenshots/pdf-open.png![image alt](
+screenshots/pdf-open.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-01%20111031.png
+)
 
+![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-01%20111303.png)
+
+
+[image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-01%20111303.png)
+
+
+![image alt]()
 ### Risk
 
 **High**
@@ -211,7 +226,7 @@ Metadata contained operational notes that revealed information about server file
 
 #### Metadata Analysis
 
-screenshots/exiftool-output.png![image alt](
+screenshots/exiftool-output.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-02%20140213.png)
 
 ```text
 Author: j.malik
@@ -264,7 +279,7 @@ A database backup contained sensitive business and employee information.
 
 #### Backup File
 
-screenshots/database-backup.png![image alt](
+screenshots/database-backup.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-02%20141030.png)
 
 ### Risk
 
