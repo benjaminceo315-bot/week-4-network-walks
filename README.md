@@ -145,7 +145,7 @@ Following successful authentication bypass within the lab environment, patient r
 
 #### Patient Portal
 
-screenshots/patient-portal.png![image alt](
+screenshots/patient-portal.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-01%20102525.png)
 
 Retrieved Files:
 
@@ -251,7 +251,8 @@ A backup directory was publicly accessible and allowed browsing of files.
 
 #### Directory Listing
 
-screenshots/directory-listing.png![image alt](
+screenshots/directory-listing.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-02%20141030.png
+)
 
 ```text
 /old/
@@ -279,9 +280,58 @@ A database backup contained sensitive business and employee information.
 
 #### Backup File
 
-screenshots/database-backup.png![image alt](https://github.com/benjaminceo315-bot/week-4-network-walks/blob/1980f239a8c804a58eddb45c9180ed7295ed8d04/Screenshot%202026-12-02%20141030.png)
+# MEDIROZA GENERAL HOSPITAL
 
-### Risk
+## Table 1: Salaries of All Employees
+
+| No. | Employee Name | Job Title | Department | Monthly Salary (ZAR) |
+|---|---|---|---|---:|
+| 1 | Dr. Rajesh Naidoo | Chief Pathologist | Diagnostics Lab | 138000 |
+| 2 | Sarah Botha | Chief Financial Officer | Finance | 152000 |
+| 3 | Dr. Johan van der Merwe | Medical Director | Management | 160000 |
+| 4 | Dr. Anita Naicker | Consultant Cardiologist | Cardiology | 132000 |
+| 5 | Dr. Ahmed Kara | Consultant Physician | Internal Medicine | 128000 |
+| 6 | Dr. Yusuf Cassim | Senior Registrar | Emergency & Trauma | 74000 |
+| 7 | Michael Roberts | HR Director | Human Resources | 96000 |
+| 8 | Susan Pretorius | HR Officer | Human Resources | 32000 |
+| 9 | Jameel Malik | IT Systems Administrator | IT | 58000 |
+| 10 | Thabo Molefe | Network Engineer | IT | 46000 |
+| 11 | Nomvula Khumalo | Registered Nurse | Emergency & Trauma | 34000 |
+| 12 | Lerato Mokoena | Registered Nurse | Pediatrics | 33000 |
+| 13 | Bongani Ndlovu | Registered Nurse | Cardiology | 35000 |
+| 14 | Zanele Mahlangu | Nursing Sister | Theatre | 42000 |
+| 15 | Kagiso Sithole | Pharmacist | Pharmacy | 61000 |
+| 16 | Naledi Zulu | Pharmacy Assistant | Pharmacy | 26000 |
+| 17 | Themba Nkosi | Radiographer | Radiology | 44000 |
+| 18 | Palesa Radebe | Radiographer | Radiology | 43000 |
+| 19 | Deepak Pillay | Lab Technologist | Diagnostics Lab | 41000 |
+| 20 | Kavitha Govender | Lab Technician | Diagnostics Lab | 35000 |
+| 21 | Dr. Suresh Moodley | Consultant Radiologist | Radiology | 130000 |
+| 22 | Dr. Fatima Patel | Pediatrician | Pediatrics | 118000 |
+| 23 | Nisha Singh | Physiotherapist | Rehabilitation | 48000 |
+| 24 | Dr. Vikram Chetty | Anaesthetist | Theatre | 135000 |
+| 25 | David Smith | Facilities Manager | Operations | 52000 |
+| 26 | Karen O'Connor | Billing Administrator | Finance | 29000 |
+| 27 | James Wilson | Security Supervisor | Operations | 27000 |
+| 28 | Linda Fourie | Receptionist | Front Office | 19000 |
+| 29 | Peter van Wyk | Procurement Officer | Supply Chain | 38000 |
+| 30 | Andile Mbeki | Ward Clerk | Administration | 21000 |
+
+## Table 2: Shareholder Details
+
+| No. | Shareholder Name | Shareholding (%) | Shares Held | Share Class |
+|---|---|---:|---:|---|
+| 1 | Dr. Rajesh Naidoo | 18% | 180000 | Ordinary |
+| 2 | Cedar Health Holdings (Pty) Ltd | 15% | 150000 | Ordinary |
+| 3 | Dr. Johan van der Merwe | 12% | 120000 | Ordinary |
+| 4 | Reddy Family Trust | 11% | 110000 | Ordinary |
+| 5 | Thabo Molefe | 10% | 100000 | Ordinary |
+| 6 | Sarah Botha | 9% | 90000 | Ordinary |
+| 7 | Dr. Ahmed Kara | 8% | 80000 | Preferential |
+| 8 | Naledi Zulu | 7% | 70000 | Ordinary |
+| 9 | Michael Roberts | 6% | 60000 | Ordinary |
+| 10 | Dr. Vikram Chetty | 4% | 40000 | Preferential |
+| | **TOTAL** | **100%** | **1000000** | |
 
 **Critical**
 
@@ -345,34 +395,12 @@ This assessment demonstrated how multiple weaknesses could be combined within an
 
 The most severe risks identified involved authentication weaknesses and publicly accessible backup files. Immediate remediation of critical findings is recommended.
 
----
-
-# Screenshots Checklist
-
-- [ ] Username Enumeration
-- [ ] Different Login Errors
-- [ ] SQL Error Message
-- [ ] Portal Access
-- [ ] Retrieved PDFs
-- [ ] Password Recovery Results
-- [ ] PDF Decryption
-- [ ] Metadata Analysis
-- [ ] Directory Listing
-- [ ] Database Backup
-- [ ] Staff Data Exposure
-- [ ] Shareholder Data Exposure
-- [ ] Attack Chain Diagram
-- [ ] Findings Summary
-
----
-
 ## Disclaimer
 
 This project was conducted in an authorized educational environment. The content is shared for learning and portfolio purposes only.
 
 
 For a polished GitHub repository, create this structure:
-
 
 
 
